@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the laser lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Ask the laser lab</h1>
+      <p id="intro"></p>
+    </header>
+
+    <iframe id="video" title="Live video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+
+    <form id="form">
+      <label for="text">Your request</label>
+      <textarea id="text" rows="3" maxlength="300" required></textarea>
+      <div class="row">
+        <span id="count" class="quiet">0 / 300</span>
+        <button id="send" class="primary">Send request</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <p class="quiet">Someone in the lab checks each request first. It may be shown on the video, so leave out names and personal details. <span id="note"></span></p>
+      <div id="examples">
+        <p class="quiet">Or start from one of these:</p>
+      </div>
+    </form>
+
+    <section id="status" aria-live="polite" hidden>
+      <p id="mine" class="quote"></p>
+      <h2 id="stage"></h2>
+      <p id="detail"></p>
+      <button id="again" hidden>Send another</button>
+    </section>
+
+    <figure id="figure" hidden>
+      <img width="1600" height="794" loading="lazy" alt="">
+      <figcaption><span></span> <a target="_blank" rel="noopener">Open the picture full size</a></figcaption>
+    </figure>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
