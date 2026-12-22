@@ -12,13 +12,27 @@ const store = {
 document.title = $("title").textContent = event.title;
 $("intro").textContent = event.intro;
 $("note").textContent = event.note;
-if (event.video) {
-  const video = new URL(event.video);
-  // Twitch only plays on pages that name themselves.
-  if (video.hostname === "player.twitch.tv") video.searchParams.set("parent", location.hostname);
+if (event.video && event.player) {
+  // Every kind of YouTube link has the video's 11-character name in it.
+  const name = event.video.match(/(?:[?&]v=|youtu\.be\/|\/(?:live|embed|video)\/)([\w-]{11})/)?.[1];
+  // It starts by itself, because YouTube then turns ads off for a live stream. Browsers only allow that without sound.
+  const video = new URL(name ? `https://www.youtube-nocookie.com/embed/${name}?autoplay=1&mute=1&playsinline=1` : event.video);
+  // Twitch only plays on pages that name themselves, and it also only starts by itself without sound.
+  if (video.hostname === "player.twitch.tv") {
+    video.searchParams.set("parent", location.hostname);
+    video.searchParams.set("muted", "true");
+  }
+  // Every Cloudflare Stream link starts with https://customer-....cloudflarestream.com/, and then the stream's ID.
+  if (video.hostname.endsWith(".cloudflarestream.com")) {
+    video.pathname = `${video.pathname.split("/")[1]}/iframe`;
+    video.search = "?autoplay=true&muted=true";
+  }
   $("video").src = video;
   $("video").hidden = false;
   document.body.className = "live";
+} else if (event.video) {
+  $("watch").href = event.video;
+  $("watch").hidden = false;
 }
 if (event.figure) {
   const part = (name) => $("figure").querySelector(name);

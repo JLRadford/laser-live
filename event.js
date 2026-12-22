@@ -2,13 +2,16 @@
 // a change. GitHub then updates the page, which can take 10 to 20 minutes to reach viewers.
 export const event = {
   title: "Ask the laser lab",
-  intro: "Send a request and an AI model will try it with a laser and a single-photon camera in our lab, live on this page.",
+  intro: "Send a request, and watch an AI model try it live with a laser and a single-photon camera in our lab.",
   // Muse's usage policy says it isn't intended for under-18s. Only change this if you use another model.
   note: "You must be 18 or over to send a request. The AI's answers can be wrong.",
-  // The video player's address. Leave it empty to hide the player.
-  //   Cloudflare Stream:  https://customer-CODE.cloudflarestream.com/LIVE-INPUT-ID/iframe
-  //   Twitch:             https://player.twitch.tv/?channel=YOUR-CHANNEL
-  video: "",
+  // The link to your YouTube stream, such as https://youtu.be/... Leave it empty while there is no video.
+  // For Twitch instead: https://player.twitch.tv/?channel=YOUR-CHANNEL
+  // For Cloudflare Stream: any link to your live input that starts with https://customer-
+  video: "https://player.twitch.tv/?channel=jlradford",
+  // YouTube only shows live streams on other sites if the channel has "Advanced features". If yours doesn't, change this
+  // to false: the page then has a button that opens the stream on YouTube.
+  player: true,
   examples: [
     "What is the nearest thing in the scene?",
     "Scan the board of tiles. What pattern do the light ones make?",
